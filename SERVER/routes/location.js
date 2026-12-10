@@ -1,5 +1,5 @@
 const express = require('express');
-const Location = require('../models/Location');
+const Location = require('../models/location');
 const User = require('../models/User');
 const { protect, allow } = require('../middleware/auth');
 
