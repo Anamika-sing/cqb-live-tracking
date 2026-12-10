@@ -1,7 +1,7 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
-const User = require('../models/user');
-const Location = require('../models/Location');
+const User = require('../models/User');
+const Location = require('../models/location');
 const { protect, allow } = require('../middleware/auth');
 
 const router = express.Router();
