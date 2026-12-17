@@ -38,6 +38,20 @@ export default function AdminDashboard() {
   const [focus, setFocus] = useState(null);
   const [form, setForm] = useState({ name: '', username: '', password: '' });
   const [msg, setMsg] = useState('');
+    const [pw, setPw] = useState({ currentPassword: '', newPassword: '' });
+  const [pwMsg, setPwMsg] = useState('');
+
+  const changePassword = async (e) => {
+    e.preventDefault();
+    setPwMsg('');
+    try {
+      await api('/auth/password', { method: 'PUT', token, body: pw });
+      setPw({ currentPassword: '', newPassword: '' });
+      setPwMsg('Password updated');
+    } catch (err) {
+      setPwMsg(err.message);
+    }
+  };
   const [, setTick] = useState(0);
 
   const load = useCallback(async () => {
@@ -139,6 +153,15 @@ export default function AdminDashboard() {
             value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
           <button className="btn soldier small">Add soldier</button>
           {msg && <p className="status">{msg}</p>}
+        </form>
+                  <h3>Change password</h3>
+        <form onSubmit={changePassword}>
+          <input className="field" type="password" placeholder="Current password" value={pw.currentPassword}
+            onChange={(e) => setPw({ ...pw, currentPassword: e.target.value })} required />
+          <input className="field" type="password" placeholder="New password (min 6 characters)" minLength={6}
+            value={pw.newPassword} onChange={(e) => setPw({ ...pw, newPassword: e.target.value })} required />
+          <button className="btn admin small">Update password</button>
+          {pwMsg && <p className="status">{pwMsg}</p>}
         </form>
       </aside>
 

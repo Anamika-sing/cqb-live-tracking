@@ -46,4 +46,24 @@ router.delete('/soldiers/:id', protect, allow('admin'), async (req, res) => {
   res.json({ message: 'Soldier removed' });
 });
 
+// Apna password badalna (admin aur soldier dono)
+router.put('/password', protect, async (req, res) => {
+  const { currentPassword, newPassword } = req.body;
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({ message: 'Both passwords are required' });
+  }
+  if (newPassword.length < 6) {
+    return res.status(400).json({ message: 'New password must be at least 6 characters' });
+  }
+
+  const user = await User.findById(req.user._id);
+  if (!(await user.matchPassword(currentPassword))) {
+    return res.status(401).json({ message: 'Current password is wrong' });
+  }
+
+  user.password = newPassword; // User model ise apne aap hash kar deta hai
+  await user.save();
+  res.json({ message: 'Password updated' });
+});
+
 module.exports = router;
